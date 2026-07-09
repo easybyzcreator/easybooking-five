@@ -1,0 +1,8 @@
+{
+  "name": "Remix: EASY BOOKING",
+  "description": "Painel administrativo e links de reserva para proprietários de chácaras gerenciarem múltiplos imóveis, calendários, fotos, avaliações, chat em tempo real e mapas integrados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

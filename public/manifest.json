@@ -1,0 +1,23 @@
+{
+  "name": "EASY BOOKING",
+  "short_name": "EasyBooking",
+  "description": "Sistema de Gestão e Reserva de Chácaras",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#112e1f",
+  "theme_color": "#112e1f",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/d4r3j0rc/icone.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.ibb.co/d4r3j0rc/icone.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

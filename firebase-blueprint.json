@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "Uma chácara cadastrada no sistema com reservas, avaliações e chats integrados",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "dailyRate": { "type": "number" },
+        "weekendRate": { "type": "number" },
+        "holidayRate": { "type": "number" },
+        "maxGuests": { "type": "number" },
+        "minimumNights": { "type": "number" },
+        "brandName": { "type": "string" },
+        "checkInInstructions": { "type": "string" },
+        "houseRules": { "type": "string" }
+      },
+      "required": ["id", "name", "dailyRate"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Dados da chácara, incluindo reservas, avaliações e mensagens"
+    }
+  }
+}

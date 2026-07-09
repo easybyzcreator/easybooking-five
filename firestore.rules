@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Regras fortes e específicas para a coleção de propriedades (chácaras, agendamentos, avaliações e chats)
+    match /properties/{propertyId} {
+      // Qualquer pessoa pode ler as chácaras para visualizar e fazer agendamentos em tempo real
+      allow read: if true;
+      
+      // Validações robustas para garantir que as alterações enviadas preservam a integridade dos dados
+      allow write: if request.resource.data.id != null
+                   && request.resource.data.name is string
+                   && request.resource.data.name.size() > 0
+                   && request.resource.data.dailyRate is number;
+    }
+    
+    // Regras para as configurações globais do cabeçalho comercial (settings)
+    match /settings/{settingId} {
+      allow read: if true;
+      
+      // Permite alterações apenas para o documento global ou se for o salvamento de uma imagem base64
+      allow write: if (settingId == 'global'
+                   && request.resource.data.globalTitle is string
+                   && request.resource.data.globalTitle.size() > 0)
+                   || (request.resource.data.base64 is string);
+    }
+  }
+}
